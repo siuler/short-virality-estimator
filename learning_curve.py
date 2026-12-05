@@ -4,18 +4,13 @@ import matplotlib.pyplot as plt
 from scipy.stats import spearmanrho
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupShuffleSplit
+from config import EMBEDDING_SUFFIX
+from common import load_embeddings
 
-embedding_file_suffix = "microsoft_harrier-oss-v1-0.6b"
-# embedding_file_suffix = "Qwen_Qwen3-Embedding-0.6B"
-# embedding_file_suffix = "microsoft_harrier-oss-v1-270m"
-
-X = np.load(f"embeddings_{embedding_file_suffix}.npy")
-meta = pd.read_csv(f"meta_{embedding_file_suffix}.csv")
-y = meta["y"].to_numpy()
-groups = meta["channel_id"].to_numpy()
+X, y, groups = load_embeddings()
 
 fractions = [0.1, 0.25, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
-alphas = [0.1, 1, 5, 10]
+alphas = [0.1, 1, 5]
 results = {(alpha, fraction): [] for alpha in alphas for fraction in fractions}
 n_channels = {}
 

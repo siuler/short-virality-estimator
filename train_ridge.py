@@ -3,11 +3,11 @@ import pandas as pd
 from scipy.stats import spearmanrho
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupShuffleSplit
+import joblib
+from config import EMBEDDING_SUFFIX, MODEL_PATH
+from common import load_embeddings
 
-X = np.load("embeddings_microsoft_harrier-oss-v1-0.6b.npy")
-meta = pd.read_csv("meta_microsoft_harrier-oss-v1-0.6b.csv")
-y = meta["y"].to_numpy()
-groups = meta["channel_id"].to_numpy()
+X, y, groups = load_embeddings()
 
 splitter = GroupShuffleSplit(n_splits=5, test_size=0.2, random_state=17)
 scores = []
@@ -28,3 +28,8 @@ for train_idx, test_idx in splitter.split(X, groups=groups):
 print("Test-Mittel:", round(np.mean(scores), 3),
       " Streuung:", round(np.std(scores), 3),
       f" Alpha: {alpha}")
+
+final = Ridge(alpha=alpha)
+final.fit(X, y)
+joblib.dump(final, MODEL_PATH)
+print(f"Model saved: {MODEL_PATH}")

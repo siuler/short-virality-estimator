@@ -7,7 +7,7 @@ from data_loader import load_data
 MODEL = "typesafe/jev-1.13"
 URL = "https://openrouter.ai/api/alpha/decisions"
 N_VIDEOS = 200
-OUT = "jev_results.csv"
+OUT = "data/jev_results.csv"
 
 QUESTION = {
     "viral": {
@@ -21,7 +21,7 @@ QUESTION = {
 }
 
 def read_key():
-    with open("../dataset/.env") as f:
+    with open(".env") as f:
         for line in f:
             if line.startswith("OPENROUTER_API_KEY="):
                 return line.split("=", 1)[1].strip().strip('"')

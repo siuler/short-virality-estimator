@@ -5,12 +5,9 @@ from torch import nn
 from scipy.stats import spearmanrho
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupShuffleSplit
+from common import load_embeddings
 
-SUFFIX = "microsoft_harrier-oss-v1-0.6b"
-X = np.load(f"embeddings_{SUFFIX}.npy").astype(np.float32)
-meta = pd.read_csv(f"meta_{SUFFIX}.csv")
-y = meta["y"].to_numpy().astype(np.float32)
-groups = meta["channel_id"].to_numpy()
+X, y, groups = load_embeddings()
 
 torch.manual_seed(17)
 
@@ -22,7 +19,7 @@ def make_model():
         nn.Linear(256, 1),
     )
 
-def train_mlp(X_fit, y_fit, X_val, y_val, epochs=200, patience=30):
+def train_mlp(X_fit, y_fit, X_val, y_val, epochs=200, patience=15):
     model = make_model()
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
     loss_fn = nn.MSELoss()

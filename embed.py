@@ -1,11 +1,11 @@
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from data_loader import load_data
+from config import EMBEDDING_MODEL, EMBEDDING_SUFFIX
 
 df = load_data()
 
-model_name = "microsoft/harrier-oss-v1-27b"
-model = SentenceTransformer(model_name, device="mps")
+model = SentenceTransformer(EMBEDDING_MODEL, device="mps")
 model.max_seq_length = 1024
 
 texts = df["text"].tolist()
@@ -19,6 +19,5 @@ X = model.encode(
 
 print(X.shape)
 
-normalized_model_name = model_name.replace("/", "_")
-np.save(f"embeddings_{normalized_model_name}.npy", X)
-df[["video_id", "channel_id", "y"]].to_csv(f"meta_{normalized_model_name}.csv", index=False)
+np.save(f"data/embeddings_{EMBEDDING_SUFFIX}.npy", X)
+df[["video_id", "channel_id", "y"]].to_csv(f"data/meta_{EMBEDDING_SUFFIX}.csv", index=False)

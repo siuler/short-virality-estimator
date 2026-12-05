@@ -1,6 +1,11 @@
 *.csv
 *.npy
 *.sqlite*
+*.joblib
 
 __pycache__/
 .venv/
+
+build_db.py
+
+.env

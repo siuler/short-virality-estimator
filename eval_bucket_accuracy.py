@@ -3,12 +3,10 @@ import pandas as pd
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupKFold
 import matplotlib.pyplot as plt
+from config import EMBEDDING_SUFFIX
+from common import load_embeddings
 
-SUFFIX = "microsoft_harrier-oss-v1-0.6b"
-X = np.load(f"embeddings_{SUFFIX}.npy")
-meta = pd.read_csv(f"meta_{SUFFIX}.csv")
-y = meta["y"].to_numpy()
-groups = meta["channel_id"].to_numpy()
+X, y, groups = load_embeddings()
 
 pred = np.zeros(len(y))
 

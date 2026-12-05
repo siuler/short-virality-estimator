@@ -57,4 +57,4 @@ When put in prediction buckets of <100,100-1k,1k-10k,10k-100k,100k-1M,1M-10M,>10
 2) run `pip install -r requirements.txt`
 3) run `python embed.py`. (Downloads the embedding model specified in config.py, microsoft/harrier-oss-v1-0.6b by default)
 4) run `python train_ridge.py`
-5) run `python predict.py transscript.txt` or `echo "YOUR TRANSCRIPT" | python predict.py`
+5) run `python predict.py transscript.txt` or `echo "YOUR TRANSCRIPT" | python predict.py`# short-virality-estimator

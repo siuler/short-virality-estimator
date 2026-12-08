@@ -43,14 +43,23 @@ To ensure the predictive value of the model is actually better than a very easy 
 Prediction results from `jev-1.13` had a spearman correlation with the actual view counts of 0.089 with an error between -0.05 and 0.23, so the confidence interval crossed zero. It was tested on only 212 videos, only one per channel.
 
 ## Results
+### Ridge
 A ridge model yielded solid results. An MLP did not improve over Ridge. I trained on only 3,000 different channels, the spearman rho is still rising with more data.
-The best model achieved a correlation of 0.694 with the actual views with an error in the range of +/- 0.021, tested over 5 different random splits.
+The best model achieved a correlation of 0.684 with the actual views with an error in the range of +/- 0.021, tested over 5 different random splits.
 
 ![Learning curve: Spearman vs. number of training channels](learning_curve_harrier_0.6b.png)
 
-When put in prediction buckets of <100,100-1k,1k-10k,10k-100k,100k-1M,1M-10M,>10M, 27% of unseen shorts from unseen channels are sorted into the correct bucket and 72% are sorted in the correct or a neighbouring bucket.
+When put in prediction buckets of <100,100-1k,1k-10k,10k-100k,100k-1M,1M-10M,>10M, ~29% of unseen shorts from unseen channels are sorted into the correct bucket and ~75% are sorted in the correct or a neighbouring bucket.
 
-![Confusion matrix of predicted vs. actual view buckets](confusion_buckets.png)
+
+### LoRA
+I figured some information might be lost in the pretrained harrier model already. To make an easy example,it might be good for a video transcript to fulfill a promise/satisfy an expectation that was made in the videos beginning. The harrier embedding model is only trained to have full sentences with similar meaning output a simlilar vector. 
+I replaced the models head with a linear layer that will output the predicted amount of log(views) and used LoRA to fine tune the model on that task.
+It trained over two epochs with the same data as the Ridge, but achieved a spearman correlation of 0.748.
+It sorts ~40% of the short transcripts into the correct prediction bucket and ~83% into the correct or neighbouring bucket.
+
+![Confusion matrix of predicted vs. actual view buckets for LoRA fine-tuned harrier model](confusion_buckets.png)
+
 
 ## How to run
 1) Collect data in the format specified in the data section.
